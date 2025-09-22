@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lynbrook Landscaping & Gardening Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f9f5; color: #222; }
+    header { background: #3e7c3e; color: #fff; padding: 1.5rem 0; text-align: center; }
+    section { max-width: 700px; margin: 2rem auto; background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 10px #0001; }
+    h1, h2 { margin-top: 0; }
+    ul { margin-bottom: 1.5rem; }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    input, textarea { padding: 0.7rem; border: 1px solid #bbb; border-radius: 4px; }
+    button { background: #3e7c3e; color: #fff; border: none; padding: 0.8rem; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+    button:hover { background: #285228; }
+    .success, .error { margin-top: 1rem; padding: 0.7rem; border-radius: 4px; }
+    .success { background: #e6ffe6; color: #236623; }
+    .error { background: #ffeaea; color: #b00; }
+    @media (max-width: 700px) { section { padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lynbrook Landscaping & Gardening</h1>
+    <p>Your Local Experts in Landscaping & Garden Care</p>
+  </header>
+  <section>
+    <h2>Our Services</h2>
+    <ul>
+      <li>Lawn mowing, edging, and maintenance</li>
+      <li>Landscape design & installation</li>
+      <li>Tree & shrub planting, trimming, and removal</li>
+      <li>Seasonal cleanups & mulching</li>
+      <li>Garden bed creation & maintenance</li>
+      <li>Outdoor lighting & irrigation solutions</li>
+      <li>Patios, walkways, and hardscaping</li>
+      <li>And more—customized for your property!</li>
+    </ul>
+    <h2>Contact Us for a Free Estimate</h2>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Your Phone Number">
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="How can we help you?" required></textarea>
+      <button type="submit">Send Request</button>
+      <div id="formMessage"></div>
+    </form>
+  </section>
+  <script>
+    document.getElementById('contactForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        name: form.name.value,
+        phone: form.phone.value,
+        email: form.email.value,
+        message: form.message.value
+      };
+      const msgDiv = document.getElementById('formMessage');
+      msgDiv.innerText = '';
+      msgDiv.className = '';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const r = await res.json();
+        if (res.ok) {
+          msgDiv.innerText = 'Thank you! We have received your request.';
+          msgDiv.className = 'success';
+          form.reset();
+        } else {
+          msgDiv.innerText = r.error || 'There was an error. Try again.';
+          msgDiv.className = 'error';
+        }
+      } catch (err) {
+        msgDiv.innerText = 'Network error. Please try again.';
+        msgDiv.className = 'error';
+      }
+    }
+  </script>
+</body>
+</html>
